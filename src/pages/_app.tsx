@@ -1,4 +1,4 @@
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
+// @ts-ignore: Unreachable code error
 import "@/styles/globals.css";
 import { NextUIProvider } from "@nextui-org/react";
 import type { AppProps } from "next/app";
