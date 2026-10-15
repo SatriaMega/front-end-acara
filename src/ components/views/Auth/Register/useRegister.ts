@@ -3,7 +3,7 @@ import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { IRegister } from "@/types/Auth";
-import authServices from "@/services/auth";
+import authServices from "@/services/auth.service";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 
@@ -56,8 +56,12 @@ const useRegister = () => {
   const { mutate: mutateRegister, isPending: isPendingRegister } = useMutation({
     mutationFn: registerService,
     onError(error: any) {
+      // Ambil pesan error spesifik dari response backend (bukan cuma error.message bawaan Axios)
+      const errorMessage =
+        error.response?.data?.message || error.message || "Registration failed";
+
       setError("root", {
-        message: error.message,
+        message: errorMessage,
       });
     },
     onSuccess: () => {

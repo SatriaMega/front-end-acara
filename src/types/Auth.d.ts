@@ -1,3 +1,5 @@
+import { User, Session, JWT } from "next-auth";
+
 interface IRegister {
   fullName: string;
   username: string;
@@ -6,4 +8,33 @@ interface IRegister {
   confirmPassword: string;
 }
 
-export type { IRegister };
+interface IActivation {
+  code: string;
+}
+
+interface UserExtended extends User {
+  accessToken?: string;
+  role?: string;
+}
+
+interface SessionExtended extends Session {
+  accessToken?: string;
+}
+
+interface JWTExtended extends JWT {
+  user?: UserExtended;
+}
+
+interface ILogin {
+  identifier: string;
+  password: string;
+}
+
+export type {
+  IRegister,
+  IActivation,
+  UserExtended,
+  SessionExtended,
+  JWTExtended,
+  ILogin,
+};
