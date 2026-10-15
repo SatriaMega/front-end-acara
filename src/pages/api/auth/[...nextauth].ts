@@ -51,28 +51,23 @@ export default NextAuth({
     }),
   ],
   callbacks: {
-    async jwt({
-      token,
-      user,
-    }: {
-      token: JWTExtended;
-      user: UserExtended | null;
-    }) {
+    // Biarkan NextAuth yang mengurus tipe argumennya
+    async jwt({ token, user }) {
       if (user) {
-        token.user = user;
+        (token as JWTExtended).user = user as UserExtended;
       }
       return token;
     },
-    async session({
-      session,
-      token,
-    }: {
-      session: SessionExtended;
-      token: JWTExtended;
-    }) {
-      session.user = token.user;
-      session.accesToken = token.user?.accessToken;
-      return session;
+    async session({ session, token }) {
+      const extendedToken = token as JWTExtended;
+      const extendedSession = session as SessionExtended;
+
+      if (extendedToken.user) {
+        extendedSession.user = extendedToken.user;
+        extendedSession.accessToken = extendedToken.user.accessToken; // Diperbaiki: accessToken (double s)
+      }
+
+      return extendedSession;
     },
   },
 });
