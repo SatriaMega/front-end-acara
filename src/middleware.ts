@@ -5,10 +5,10 @@ import environment from "./config/environment";
 import { JWTExtended } from "./types/Auth";
 
 export async function middleware(request: NextRequest) {
-  const token: JWTExtended | null = await getToken({
+  const token = (await getToken({
     req: request,
     secret: environment.AUTH_SECRET,
-  });
+  })) as JWTExtended | null;
   const { pathname } = request.nextUrl;
   if (pathname === "/auth/login" || pathname === "/auth/register") {
     if (token) {
