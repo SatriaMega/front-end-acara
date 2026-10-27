@@ -1,4 +1,4 @@
-import PageHead from "@/ components/commons/PageHead";
+import PageHead from "@/components/commons/PageHead";
 import DashboardLayoutSidebar from "./DashboardLayoutSidebar";
 import { Fragment, ReactNode, useState } from "react";
 import { SIDEBAR_ADMIN, SIDEBAR_MEMBER } from "./DashboardLayout.constans";

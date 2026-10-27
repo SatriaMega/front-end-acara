@@ -1,4 +1,4 @@
-import PageHead from "@/ components/commons/PageHead";
+import PageHead from "@/components/commons/PageHead";
 import { Fragment } from "react";
 
 interface PropTypes {

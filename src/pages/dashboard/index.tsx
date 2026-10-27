@@ -1,6 +1,6 @@
 import { Inter } from "next/font/google";
 import { Button } from "@nextui-org/react";
-import PageHead from "@/ components/commons/PageHead/PageHead";
+import PageHead from "@/components/commons/PageHead/PageHead";
 
 const inter = Inter({ subsets: ["latin"] });
 
