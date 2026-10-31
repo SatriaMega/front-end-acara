@@ -4,6 +4,8 @@ import { CiLogout } from "react-icons/ci";
 import Image from "next/image";
 import router, { useRouter } from "next/router";
 import { cn } from "@/utils/cn";
+import { JSX } from "react";
+import Link from "next/link";
 
 interface SidebarItem {
   key: string;
@@ -53,6 +55,8 @@ const DashboardLayoutSidebar = (props: PropTypes) => {
               textValue={item.label}
               aira-labelledby={item.label}
               aria-describedby={item.label}
+              as={Link}
+              href={item.href}
             >
               <p className="text-small">{item.label}</p>
             </ListboxItem>
@@ -66,7 +70,7 @@ const DashboardLayoutSidebar = (props: PropTypes) => {
           variant="light"
           className="flex justify-start rounded-lg px-2 py-1.5"
           size="lg"
-          onClick={() => signOut()}
+          onPress={() => signOut()}
         >
           <CiLogout />
           Logout
