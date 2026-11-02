@@ -13,6 +13,7 @@ import { useRouter } from "next/router";
 import { COLUMN_LIST_CATEGORY } from "./Category.constants";
 import { LIMIT_LISTS } from "@/constants/list.constants";
 import useCategory from "./useCategory";
+import InputFile from "@/components/ui/InputFile/InputFile";
 
 const Category = () => {
   const { push, isReady, query } = useRouter();
@@ -95,6 +96,8 @@ const Category = () => {
           renderCell={renderCell}
         ></DataTable>
       )}
+
+      <InputFile name="input" isDropable />
     </section>
   );
 };
