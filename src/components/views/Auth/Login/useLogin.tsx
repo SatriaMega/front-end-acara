@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -8,6 +8,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { signIn } from "next-auth/react";
 import { redirect } from "next/dist/server/api-utils";
+import { ToasterContext } from "@/contexts/ToasterContext";
 
 const loginSchema = yup.object().shape({
   identifier: yup.string().required("Please input your email/username"),
@@ -21,7 +22,7 @@ const useLogin = () => {
   const router = useRouter();
   const [isVisible, setIsVisible] = useState(false);
   const toggleVisibility = () => setIsVisible(!isVisible);
-
+  const { setToaster } = useContext(ToasterContext);
   const callbackUrl: string = (router.query.callbackURL as string) || "/";
 
   const {
@@ -50,14 +51,18 @@ const useLogin = () => {
     onError(error: any) {
       const errorMessage =
         error.response?.data?.message || error.message || "Login failed";
-
-      setError("root", {
-        message: errorMessage,
+      setToaster({
+        type: "error",
+        message: error.message,
       });
     },
     onSuccess: () => {
-      router.push(callbackUrl);
       reset();
+      setToaster({
+        type: "success",
+        message: "Login successful",
+      });
+      router.push(callbackUrl);
     },
   });
 
