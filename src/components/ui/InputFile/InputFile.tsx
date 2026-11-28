@@ -1,5 +1,12 @@
 import { cn } from "@/utils/cn";
-import { ChangeEvent, useEffect, useId, useRef, useState } from "react";
+import {
+  ChangeEvent,
+  ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 import { CiSaveUp2, CiTrash } from "react-icons/ci";
 import { Button, Spinner } from "@nextui-org/react";
@@ -15,6 +22,7 @@ interface PropTypes {
   preview?: string;
   isInvalid?: boolean;
   errorMessage?: string;
+  label?: ReactNode;
 }
 const InputFile = (props: PropTypes) => {
   const {
@@ -28,6 +36,7 @@ const InputFile = (props: PropTypes) => {
     isUploading,
     isDeleting,
     preview,
+    label,
   } = props;
   const drop = useRef<HTMLLabelElement>(null);
   const dropzoneId = useId();
@@ -68,6 +77,7 @@ const InputFile = (props: PropTypes) => {
 
   return (
     <div>
+      {label}
       <label
         ref={drop}
         htmlFor={`dropzone-file-${dropzoneId}`}

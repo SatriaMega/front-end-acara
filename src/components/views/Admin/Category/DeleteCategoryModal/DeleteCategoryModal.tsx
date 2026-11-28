@@ -64,14 +64,12 @@ const DeleteCategoryModal = (props: PropTypes) => {
               onClose();
               setSelectedId("");
             }}
-            disabled={}
           >
             Cancel
           </Button>
           <Button
             color="danger"
             type="submit"
-            disabled={}
             onPress={() => mutateDeleteCategory(selectedId)}
           >
             {isPendingMutateDeleteCategory ? (

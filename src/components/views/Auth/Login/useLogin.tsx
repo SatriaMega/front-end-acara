@@ -23,7 +23,7 @@ const useLogin = () => {
   const [isVisible, setIsVisible] = useState(false);
   const toggleVisibility = () => setIsVisible(!isVisible);
   const { setToaster } = useContext(ToasterContext);
-  const callbackUrl: string = (router.query.callbackURL as string) || "/";
+  const callbackUrl: string = (router.query.callbackURL as string) || "/admin";
 
   const {
     control,
