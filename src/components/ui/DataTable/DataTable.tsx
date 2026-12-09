@@ -1,4 +1,5 @@
 import { LIMIT_LISTS } from "@/constants/list.constants";
+import useChangeUrl from "@/hooks/useChangeUrl";
 import {
   Button,
   cn,
@@ -21,33 +22,30 @@ interface PropTypes {
   columns: Record<string, unknown>[];
   data: Record<string, unknown>[];
   buttonTopContentLabel?: string;
-  limit?: number | string;
-  currentPage: number;
   totalPages: number;
   emptyContent: string;
   isLoading?: boolean;
-  onChangePage: (page: number) => void;
-  onChangeLimit: (e: ChangeEvent<HTMLSelectElement>) => void;
-  onClearSearch: () => void;
-  onChangeSearch: (e: ChangeEvent<HTMLInputElement>) => void;
   onClickButtonTopContent?: () => void;
   renderCell: (item: Record<string, unknown>, columnKey: Key) => ReactNode;
 }
 const DataTable = (props: PropTypes) => {
   const {
+    currentLimit,
+    currentPage,
+    handleChangePage,
+    handleChangeLimit,
+    handleSearch,
+    handleClearSearch,
+  } = useChangeUrl();
+
+  const {
     buttonTopContentLabel,
     columns,
     data,
-    currentPage,
-    limit,
     totalPages,
     emptyContent,
     isLoading,
-    onChangePage,
-    onChangeLimit,
     renderCell,
-    onClearSearch,
-    onChangeSearch,
     onClickButtonTopContent,
   } = props;
 
@@ -59,8 +57,8 @@ const DataTable = (props: PropTypes) => {
           className="w-full sm:max-w-[24%]"
           placeholder="Search by name"
           startContent={<CiSearch />}
-          onClear={onClearSearch}
-          onChange={onChangeSearch}
+          onClear={handleClearSearch}
+          onChange={handleSearch}
         />
         {buttonTopContentLabel && (
           <Button color="danger" onPress={onClickButtonTopContent}>
@@ -71,8 +69,8 @@ const DataTable = (props: PropTypes) => {
     );
   }, [
     buttonTopContentLabel,
-    onChangeSearch,
-    onClearSearch,
+    handleSearch,
+    handleClearSearch,
     onClickButtonTopContent,
   ]);
 
@@ -82,9 +80,11 @@ const DataTable = (props: PropTypes) => {
         <Select
           className="hidden max-w-36 lg:block"
           size="md"
-          selectedKeys={limit !== undefined ? [limit] : []}
+          selectedKeys={
+            `${currentLimit}` !== undefined ? [`${currentLimit}`] : []
+          }
           selectionMode="single"
-          onChange={onChangeLimit}
+          onChange={handleChangeLimit}
           startContent={<p className="text-small">Show:</p>}
           disallowEmptySelection
         >
@@ -99,14 +99,20 @@ const DataTable = (props: PropTypes) => {
             isCompact
             showControls
             color="danger"
-            page={currentPage}
+            page={Number(currentPage)}
             total={totalPages}
-            onChange={onChangePage}
+            onChange={handleChangePage}
           />
         )}
       </div>
     );
-  }, [limit, currentPage, totalPages, onChangeLimit, onChangePage]);
+  }, [
+    currentLimit,
+    currentPage,
+    totalPages,
+    handleChangeLimit,
+    handleChangePage,
+  ]);
 
   return (
     <Table
