@@ -133,8 +133,8 @@ const useAddEventModal = () => {
       isFeatured: data.isFeatured === "true",
       isPublished: data.isPublished === "true",
       isOnline: data.isOnline === "true",
-      startDate: toDateStandard(data.startDate),
-      endDate: toDateStandard(data.endDate),
+      startDate: toDateStandard(data.startDate!),
+      endDate: toDateStandard(data.endDate!),
       location: {
         region: data.region,
         coordinates: [Number(data.latitude), Number(data.longitude)],

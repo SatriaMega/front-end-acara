@@ -10,6 +10,7 @@ import InputFile from "@/components/ui/InputFile/InputFile";
 import useChangeUrl from "@/hooks/useChangeUrl";
 import DropdownAction from "@/components/commons/DropdownAction";
 import AddEventModal from "./AddEventModal";
+import DeleteEventModal from "./DeleteEventModal";
 
 const Event = () => {
   const { push, isReady, query } = useRouter();
@@ -67,7 +68,7 @@ const Event = () => {
         case "actions":
           return (
             <DropdownAction
-              onPressButtonDetail={() => push(`/admin/events/${event.id}`)}
+              onPressButtonDetail={() => push(`/admin/event/${event._id}`)}
               onPressButtonDelete={() => {
                 setSelectedId(event.id as string);
                 deleteEventModal.onOpen();
@@ -95,6 +96,12 @@ const Event = () => {
         ></DataTable>
       )}
       <AddEventModal {...addEventModal} refetchEvents={refetchEvents} />
+      <DeleteEventModal
+        {...deleteEventModal}
+        selectedId={selectedId}
+        setSelectedId={setSelectedId}
+        refetchEvents={refetchEvents}
+      />
     </section>
   );
 };
