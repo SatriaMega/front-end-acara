@@ -90,7 +90,6 @@ const AddCategoryModal = (props: PropTypes) => {
                     variant="bordered"
                     isInvalid={errors.description !== undefined}
                     errorMessage={errors.description?.message}
-                    className="mb-2"
                   />
                 )}
               />

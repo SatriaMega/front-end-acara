@@ -1,16 +1,7 @@
 import DataTable from "@/components/ui/DataTable";
 import { Key, ReactNode, useCallback, useEffect } from "react";
 import Image from "next/image";
-import {
-  Button,
-  Chip,
-  Dropdown,
-  DropdownItem,
-  DropdownMenu,
-  DropdownTrigger,
-  useDisclosure,
-} from "@nextui-org/react";
-import { CiMenuKebab } from "react-icons/ci";
+import { Button, Chip, useDisclosure } from "@nextui-org/react";
 import { useRouter } from "next/router";
 import { COLUMN_LIST_EVENT } from "./Event.constants";
 import { LIMIT_LISTS } from "@/constants/list.constants";
@@ -18,6 +9,7 @@ import useEvent from "./useEvent";
 import InputFile from "@/components/ui/InputFile/InputFile";
 import useChangeUrl from "@/hooks/useChangeUrl";
 import DropdownAction from "@/components/commons/DropdownAction";
+import AddEventModal from "./AddEventModal";
 
 const Event = () => {
   const { push, isReady, query } = useRouter();
@@ -102,6 +94,7 @@ const Event = () => {
           renderCell={renderCell}
         ></DataTable>
       )}
+      <AddEventModal {...addEventModal} refetchEvents={refetchEvents} />
     </section>
   );
 };
