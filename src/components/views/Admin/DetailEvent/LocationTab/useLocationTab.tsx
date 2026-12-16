@@ -11,6 +11,7 @@ import * as yup from "yup";
 
 const schemaUpdateLocation = yup.object().shape({
   isOnline: yup.string().required("Please select online or offline status"),
+  address: yup.string().required("Please enter your address"),
   region: yup.string().required("Please select region"),
   latitude: yup.string().required("Please enter latitude"),
   longitude: yup.string().required("Please enter longitude"),

@@ -14,9 +14,10 @@ interface IEvent {
   description?: string;
   startDate?: string;
   endDate?: string;
-  isPublished?: boolean | string;
+  isPublish?: boolean | string;
   banner?: string | FileList;
   location?: {
+    address?: string;
     region?: string;
     coordinates?: number[];
   };
@@ -26,13 +27,14 @@ interface IEvent {
 interface IEventForm
   extends Omit<
     IEvent,
-    "isFeatured" | "isPublished" | "isOnline" | "startDate" | "endDate"
+    "isFeatured" | "isPublish" | "isOnline" | "startDate" | "endDate"
   > {
   isFeatured?: string;
-  isPublished?: string;
+  isPublish?: string;
   isOnline?: string;
   startDate?: DateValue;
   endDate?: DateValue;
+  address?: string;
   region?: string;
   latitude?: string;
   longitude?: string;

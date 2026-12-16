@@ -14,6 +14,7 @@ import useDebounce from "@/hooks/useDebounce";
 import { DELAY } from "@/constants/list.constants";
 import { toDateStandard } from "@/utils/date";
 import { IEvent, IEventForm } from "@/types/Event";
+import { address } from "framer-motion/client";
 
 const schema = yup.object().shape({
   name: yup.string().required("Please enter name"),
@@ -21,7 +22,7 @@ const schema = yup.object().shape({
   category: yup.string().required("Please select category"),
   startDate: yup.mixed<DateValue>().required("Please select start date"),
   endDate: yup.mixed<DateValue>().required("Please select end date"),
-  isPublished: yup.string().required("Please select publication status"),
+  isPublish: yup.string().required("Please select publication status"),
   isFeatured: yup.string().required("Please select featured status"),
   description: yup.string().required("Please enter description"),
   isOnline: yup.string().required("Please select online or offline status"),
@@ -29,6 +30,7 @@ const schema = yup.object().shape({
   latitude: yup.string().required("Please enter latitude"),
   longitude: yup.string().required("Please enter longitude"),
   banner: yup.mixed<FileList | string>().required("Please upload a banner"),
+  address: yup.string().required("Please input address"),
 });
 const useAddEventModal = () => {
   const { setToaster } = useContext(ToasterContext);
@@ -130,13 +132,11 @@ const useAddEventModal = () => {
   const handleAddEvent = (data: IEventForm) => {
     const payload = {
       ...data,
-      isFeatured: data.isFeatured === "true",
-      isPublished: data.isPublished === "true",
-      isOnline: data.isOnline === "true",
       startDate: toDateStandard(data.startDate!),
       endDate: toDateStandard(data.endDate!),
       location: {
-        region: data.region,
+        address: `${data.address}`,
+        region: `${data.region}`,
         coordinates: [Number(data.latitude), Number(data.longitude)],
       },
       banner: data.banner,
