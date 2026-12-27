@@ -28,7 +28,7 @@ const SIDEBAR_ADMIN = [
   },
   {
     key: "banner",
-    label: "Canner",
+    label: "Banner",
     href: "/admin/banner",
     icon: <CiBookmark />,
   },
